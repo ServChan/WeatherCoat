@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1-rc.1 (candidate, Minecraft 26.3 / Fabric)
+
+- The settings screen keeps unsaved edits and announces an error when saving fails. The exclusion list has an explicit edit action rather than just a count.
+- New legible 16/32 px icon, shared purple tile, and a yellow weather drop. The player JAR name lists Minecraft and Fabric explicitly.
+
 ## 1.1.0
 
 - **Лужи от дождя** (опция в разделе «Земля»): на открытой земле под дождём собираются полупрозрачные лужи с бликами неба и мокрой каймой, растут за 6 стадий, по ним бегут круги от капель; после дождя высыхают, на солнце и в жару быстрее.

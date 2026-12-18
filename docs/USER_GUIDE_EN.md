@@ -1,6 +1,6 @@
 # Weather Coat — User Guide
 
-Mod version: 1.1.0 · Minecraft 26.3 · Fabric · client-only
+Mod version: 1.1.1-rc.1 · Minecraft 26.3 · Fabric · client-only
 
 [Русская версия](USER_GUIDE_RU.md)
 
@@ -29,7 +29,7 @@ The mod only draws. It changes neither the world nor mob behaviour, the server d
 
 1. Install [Fabric Loader](https://fabricmc.net/use/installer/) `0.19.3` or newer for Minecraft 26.3.
 2. Put [Fabric API](https://modrinth.com/mod/fabric-api) for 26.3 (`0.161.0+26.3` or newer) into the `mods` folder.
-3. Put `weather-coat-1.1.0.jar` into `mods` (see [Building from source](#building-from-source)).
+3. Put `weather-coat-1.1.1-rc.1-mc26.3-fabric.jar` into `mods` (see [Building from source](#building-from-source)).
 4. Optional: [Mod Menu](https://modrinth.com/mod/modmenu), which opens the settings.
 
 Java 25 is required. The mod has no keys: the effect starts on its own when rain or snow begins.
@@ -210,4 +210,4 @@ cd WeatherCoat
 .\gradlew.bat build
 ```
 
-On Linux and macOS use `./gradlew`. The jar is `build/libs/weather-coat-1.1.0.jar`.
+On Linux and macOS use `./gradlew`. The jar is `build/libs/weather-coat-1.1.1-rc.1-mc26.3-fabric.jar`.

@@ -24,8 +24,8 @@ import java.util.function.Supplier;
 public final class OptionList extends ContainerObjectSelectionList<OptionList.Row> {
     public static final int ROW = 24;
     public static final int SWITCH_WIDTH = 44;
-    private static final int TEXT = 0xFFFFFFFF;
-    private static final int TEXT_DIM = 0xFFA0A0A0;
+    private static final int TEXT = 0xFFF4F4F6;
+    private static final int TEXT_DIM = 0xFFB0B0BC;
 
     private final Font font;
     private final int maxRowWidth;

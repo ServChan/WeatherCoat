@@ -83,6 +83,7 @@ test {
 }
 
 jar {
+    archiveFileName = "${project.archives_base_name}-${modVersion}-mc${project.minecraft_version}-fabric.jar"
     from("LICENSE") {
         rename { "${it}_${licenseArchiveName}" }
     }

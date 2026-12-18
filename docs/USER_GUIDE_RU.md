@@ -1,6 +1,6 @@
 # Weather Coat — руководство
 
-Версия мода: 1.1.0 · Minecraft 26.3 · Fabric · только клиент
+Версия мода: 1.1.1-rc.1 · Minecraft 26.3 · Fabric · только клиент
 
 [English version](USER_GUIDE_EN.md)
 
@@ -29,7 +29,7 @@
 
 1. Установите [Fabric Loader](https://fabricmc.net/use/installer/) `0.19.3` или новее для Minecraft 26.3.
 2. Положите в папку `mods` [Fabric API](https://modrinth.com/mod/fabric-api) для 26.3 (`0.161.0+26.3` или новее).
-3. Положите в `mods` файл `weather-coat-1.1.0.jar` (как собрать — в разделе [Сборка из исходников](#сборка-из-исходников)).
+3. Положите в `mods` файл `weather-coat-1.1.1-rc.1-mc26.3-fabric.jar` (как собрать — в разделе [Сборка из исходников](#сборка-из-исходников)).
 4. Необязательно: [Mod Menu](https://modrinth.com/mod/modmenu) — через него открываются настройки.
 
 Нужна Java 25. Клавиш у мода нет: эффект работает сам, как только начинается дождь или снег.
@@ -210,4 +210,4 @@ cd WeatherCoat
 .\gradlew.bat build
 ```
 
-На Linux и macOS используйте `./gradlew`. Готовый файл: `build/libs/weather-coat-1.1.0.jar`.
+На Linux и macOS используйте `./gradlew`. Готовый файл: `build/libs/weather-coat-1.1.1-rc.1-mc26.3-fabric.jar`.
