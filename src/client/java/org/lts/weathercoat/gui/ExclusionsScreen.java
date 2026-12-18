@@ -94,7 +94,7 @@ public final class ExclusionsScreen extends Screen {
                 0, HEADER - 2, 0.0F, 0.0F, this.width, 2, 32, 2);
         graphics.blit(RenderPipelines.GUI_TEXTURED, inWorld ? Screen.INWORLD_FOOTER_SEPARATOR : Screen.FOOTER_SEPARATOR,
                 0, this.height - FOOTER, 0.0F, 0.0F, this.width, 2, 32, 2);
-        graphics.centeredText(this.font, this.title, this.width / 2, 12, 0xFFF4F4F6);
+        graphics.centeredText(this.font, this.title, this.width / 2, 12, 0xFFFFFFFF);
     }
 
     @Override

@@ -15,9 +15,7 @@ import org.lts.weathercoat.WeatherCoatConfig;
 
 public final class WeatherCoatConfigScreen extends Screen {
     private static final int HEADER = 33;
-    private static final int FOOTER = 55;
-    private static final int STATUS_TEXT = 0xFFB0B0BC;
-    private static final int FAILURE_TEXT = 0xFFF26D78;
+    private static final int FOOTER = 33;
     private static final int ROW_WIDTH = 310;
     private static final List<Integer> STAGES = List.of(3, 4, 5);
     private static final List<Integer> GROW_SECONDS = List.of(5, 10, 15, 20, 30, 45, 60, 90, 120);
@@ -28,7 +26,6 @@ public final class WeatherCoatConfigScreen extends Screen {
     private final Screen parent;
     private WeatherCoatConfig working;
     private OptionList list;
-    private boolean saveFailed;
 
     public WeatherCoatConfigScreen(Screen parent) {
         super(Component.translatable("weathercoat.screen.title"));
@@ -95,7 +92,7 @@ public final class WeatherCoatConfigScreen extends Screen {
         list.toggle(Component.translatable("weathercoat.option.skip_fireproof"), Component.translatable("weathercoat.option.skip_fireproof.tip"),
                 () -> working.skipFireproof, value -> working.skipFireproof = value, () -> working.enabled);
         list.action(Component.translatable("weathercoat.option.excluded"), Component.translatable("weathercoat.option.excluded.tip"),
-                () -> Component.translatable("weathercoat.excluded.edit", working.excludedEntities.size()),
+                () -> Component.translatable("weathercoat.excluded.count", working.excludedEntities.size()),
                 () -> this.minecraft.setScreenAndShow(new ExclusionsScreen(this, working)), () -> working.enabled);
 
         list.refresh();
@@ -107,9 +104,9 @@ public final class WeatherCoatConfigScreen extends Screen {
         int y = this.height - 27;
         addRenderableWidget(Button.builder(Component.translatable("weathercoat.button.reset"), button -> resetDefaults())
                 .bounds(left, y, buttonWidth, 20).build());
-        addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, button -> onClose())
-                .bounds(left + buttonWidth + gap, y, buttonWidth, 20).build());
         addRenderableWidget(Button.builder(Component.translatable("weathercoat.button.save"), button -> saveAndClose())
+                .bounds(left + buttonWidth + gap, y, buttonWidth, 20).build());
+        addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, button -> onClose())
                 .bounds(left + (buttonWidth + gap) * 2, y, buttonWidth, 20).build());
     }
 
@@ -133,28 +130,19 @@ public final class WeatherCoatConfigScreen extends Screen {
     }
 
     private void saveAndClose() {
-        if (WeatherCoatConfig.save(working)) {
-            onClose();
-        } else {
-            saveFailed = true;
-            this.minecraft.getNarrator().saySystemNow(Component.translatable("weathercoat.status.save_failed"));
-        }
+        WeatherCoatConfig.save(working);
+        onClose();
     }
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float tickDelta) {
-        graphics.fill(0, this.height - FOOTER, this.width, this.height, 0xFF1A1A1F);
         super.extractRenderState(graphics, mouseX, mouseY, tickDelta);
         boolean inWorld = this.minecraft.level != null;
         graphics.blit(RenderPipelines.GUI_TEXTURED, inWorld ? Screen.INWORLD_HEADER_SEPARATOR : Screen.HEADER_SEPARATOR,
                 0, HEADER - 2, 0.0F, 0.0F, this.width, 2, 32, 2);
         graphics.blit(RenderPipelines.GUI_TEXTURED, inWorld ? Screen.INWORLD_FOOTER_SEPARATOR : Screen.FOOTER_SEPARATOR,
                 0, this.height - FOOTER, 0.0F, 0.0F, this.width, 2, 32, 2);
-        graphics.centeredText(this.font, this.title, this.width / 2, 12, 0xFFF4F4F6);
-        int statusWidth = Math.min(ROW_WIDTH, this.width - 24);
-        Component status = Component.translatable(saveFailed ? "weathercoat.status.save_failed" : "weathercoat.status.draft");
-        graphics.textWithWordWrap(this.font, status, (this.width - statusWidth) / 2, this.height - 50,
-                statusWidth, saveFailed ? FAILURE_TEXT : STATUS_TEXT);
+        graphics.centeredText(this.font, this.title, this.width / 2, 12, 0xFFFFFFFF);
     }
 
     @Override

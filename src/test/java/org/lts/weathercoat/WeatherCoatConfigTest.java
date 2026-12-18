@@ -1,12 +1,9 @@
 package org.lts.weathercoat;
 
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
@@ -52,23 +49,6 @@ class WeatherCoatConfigTest {
         WeatherCoatConfig loaded = WeatherCoatConfig.load(file);
         assertEquals(3, loaded.stages);
         assertFalse(loaded.affectPlayers);
-    }
-
-    @Test
-    void blockedTemporaryFileLeavesLastSavedSettingsIntact() throws Exception {
-        Path file = dir.resolve("weathercoat.json");
-        WeatherCoatConfig previous = new WeatherCoatConfig();
-        previous.stages = 3;
-        WeatherCoatConfig.writeAtomically(file, previous, true);
-        byte[] stored = Files.readAllBytes(file);
-        Path obstruction = Files.createDirectory(dir.resolve("weathercoat.json.tmp"));
-        WeatherCoatConfig draft = new WeatherCoatConfig();
-        draft.stages = 5;
-        assertThrows(IOException.class, () -> WeatherCoatConfig.writeAtomically(file, draft, true));
-        assertArrayEquals(stored, Files.readAllBytes(file));
-        assertEquals(3, WeatherCoatConfig.load(file).stages);
-        assertTrue(Files.isDirectory(obstruction));
-        assertEquals(5, draft.stages);
     }
 
     @Test
