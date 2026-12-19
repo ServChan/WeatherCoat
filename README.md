@@ -12,6 +12,22 @@ Mobs and players get wet in the rain and snowy in the snow, step by step, and dr
 
 **Руководство / User guide:** [Русский](docs/USER_GUIDE_RU.md) · [English](docs/USER_GUIDE_EN.md)
 
+<!-- lts-field-kit-art:start -->
+
+## Как это работает
+
+Иллюстрации принципа работы, не скриншоты игры.
+
+![Одна и та же одежда до дождя и после намокания.](docs/media/lts-field-kit/01.png)
+
+*Одежда постепенно темнеет. Стоит зайти под крышу, и она начнёт сохнуть.*
+
+![Снег на голове и плечах игрока в красной куртке.](docs/media/lts-field-kit/02.png)
+
+*Сначала снег ложится на голову и плечи, потом налипает на рукава. Под крышей он тает.*
+
+<!-- lts-field-kit-art:end -->
+
 ## Русский
 
 ### Что это
